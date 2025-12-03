@@ -8,7 +8,7 @@ import useWindowStore from '#store/window.js';
 import useLocationStore from '#store/location.js';
 
 const Dock = () => {
-  const { openWindow, closeWindow, windows } = useWindowStore();
+  const { openWindow, closeWindow, minimizeWindow, windows } = useWindowStore();
   const { setActiveLocation } = useLocationStore();
   const dockRef = useRef(null);
 
@@ -66,8 +66,10 @@ const Dock = () => {
     // Handle trash/archive specially - toggle finder with trash location
     if (app.id === 'trash') {
         const finderWindow = windows['finder'];
-        if (finderWindow?.isOpen) {
+        if (finderWindow?.isOpen && !finderWindow?.isMinimized) {
             closeWindow('finder');
+        } else if (finderWindow?.isMinimized) {
+            minimizeWindow('finder'); // This will restore it
         } else {
             setActiveLocation(locations.trash);
             openWindow('finder');
@@ -84,6 +86,13 @@ const Dock = () => {
         return;
     }
     
+    // If window is minimized, restore it
+    if (window.isMinimized) {
+        minimizeWindow(app.id);
+        return;
+    }
+
+    // Toggle open/close
     if (window.isOpen) {
         closeWindow(app.id);
     } else {
@@ -91,24 +100,41 @@ const Dock = () => {
     }
   }
 
+  // Check if a window is open or minimized (to show indicator)
+  const getWindowState = (appId) => {
+    const window = windows[appId];
+    if (!window) return null;
+    if (window.isOpen && window.isMinimized) return 'minimized';
+    if (window.isOpen) return 'open';
+    return null;
+  }
+
   return (
     <section id='dock'>
         <div ref={dockRef} className='dock-container'>
-            {dockApps.map(({id, name, icon, canOpen}) => (
-                <div key={id} className='relative flex justify-center'>
-                    <button 
-                    type='button' 
-                    className='dock-icon' 
-                    aria-label={name} 
-                    data-tooltip-id="dock-tooltip" 
-                    data-tooltip-content={name} 
-                    data-tooltip-delay-show={150} 
-                    disabled={!canOpen && id !== 'trash'} 
-                    onClick={() => toggleApp({id, name, icon, canOpen})}>
-                        <img src={`/images/${icon}`} alt={name} loading='lazy' className={canOpen || id === 'trash' ? '' : 'opacity-60'} />
-                    </button>
-                </div>
-            ))}
+            {dockApps.map(({id, name, icon, canOpen}) => {
+                const windowState = getWindowState(id);
+                return (
+                    <div key={id} className='relative flex flex-col items-center'>
+                        <button 
+                            type='button' 
+                            className='dock-icon' 
+                            aria-label={name} 
+                            data-tooltip-id="dock-tooltip" 
+                            data-tooltip-content={name} 
+                            data-tooltip-delay-show={150} 
+                            disabled={!canOpen && id !== 'trash'} 
+                            onClick={() => toggleApp({id, name, icon, canOpen})}
+                        >
+                            <img src={`/images/${icon}`} alt={name} loading='lazy' className={canOpen || id === 'trash' ? '' : 'opacity-60'} />
+                        </button>
+                        {/* Indicator dot for open/minimized windows */}
+                        {windowState && (
+                            <div className={`dock-indicator ${windowState === 'minimized' ? 'minimized' : ''}`} />
+                        )}
+                    </div>
+                );
+            })}
             <Tooltip id="dock-tooltip" place='top' className='tooltip' />
         </div>
     </section>

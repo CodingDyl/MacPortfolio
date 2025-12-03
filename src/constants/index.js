@@ -77,25 +77,25 @@ const navLinks = [
   const blogPosts = [
     {
       id: 1,
-      date: "Sep 2, 2025",
+      date: "Dec 4, 2023",
       title:
-        "TypeScript Explained: What It Is, Why It Matters, and How to Master It",
+        "REACT when you see this! 🚀 Unveiling the Power of React in Frontend Development",
       image: "/images/blog1.png",
-      link: "https://jsmastery.com/blog/typescript-explained-what-it-is-why-it-matters-and-how-to-master-it",
+      link: "https://devlogs.beehiiv.com/p/react-see",
     },
     {
       id: 2,
-      date: "Aug 28, 2025",
-      title: "The Ultimate Guide to Mastering Three.js for 3D Development",
-      image: "/images/blog2.png",
-      link: "https://jsmastery.com/blog/the-ultimate-guide-to-mastering-three-js-for-3d-development",
+      date: "Dec 8, 2023",
+      title: "A Journey from Zero to Hero ⌨️📈",
+      image: "/images/blog3.png",
+      link: "https://devlogs.beehiiv.com/p/journey-zero-hero",
     },
     {
       id: 3,
       date: "Aug 15, 2025",
-      title: "The Ultimate Guide to Mastering GSAP Animations",
-      image: "/images/blog3.png",
-      link: "https://jsmastery.com/blog/the-ultimate-guide-to-mastering-gsap-animations",
+      title: "👨🏻‍💻 Start Developing Today With No Code",
+      image: "/images/blog2.png",
+      link: "https://devlogs.beehiiv.com/p/start-developing-today-no-code",
     },
   ];
   
@@ -492,15 +492,15 @@ const navLinks = [
   
   const INITIAL_Z_INDEX = 1000;
   
-  const WINDOW_CONFIG = {
-    finder: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
-    contact: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
-    resume: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
-    safari: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
-    photos: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
-    terminal: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
-    txtfile: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
-    imgfile: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
-  };
+const WINDOW_CONFIG = {
+  finder: { isOpen: false, isMinimized: false, isMaximized: false, zIndex: INITIAL_Z_INDEX, data: null },
+  contact: { isOpen: false, isMinimized: false, isMaximized: false, zIndex: INITIAL_Z_INDEX, data: null },
+  resume: { isOpen: false, isMinimized: false, isMaximized: false, zIndex: INITIAL_Z_INDEX, data: null },
+  safari: { isOpen: false, isMinimized: false, isMaximized: false, zIndex: INITIAL_Z_INDEX, data: null },
+  photos: { isOpen: false, isMinimized: false, isMaximized: false, zIndex: INITIAL_Z_INDEX, data: null },
+  terminal: { isOpen: false, isMinimized: false, isMaximized: false, zIndex: INITIAL_Z_INDEX, data: null },
+  txtfile: { isOpen: false, isMinimized: false, isMaximized: false, zIndex: INITIAL_Z_INDEX, data: null },
+  imgfile: { isOpen: false, isMinimized: false, isMaximized: false, zIndex: INITIAL_Z_INDEX, data: null },
+};
   
   export { INITIAL_Z_INDEX, WINDOW_CONFIG };
