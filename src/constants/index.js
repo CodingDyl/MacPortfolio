@@ -101,28 +101,28 @@ const navLinks = [
   
   const techStack = [
     {
+      category: "Backend",
+      items: ["Java", "Express", "NestJS", "Node.js", "Python"],
+    },
+    {
       category: "Frontend",
       items: ["React.js", "Next.js", "TypeScript"],
     },
     {
       category: "Mobile",
-      items: ["React Native", "Expo"],
+      items: ["React Native", "Expo", "Flutter"],
     },
     {
       category: "Styling",
       items: ["Tailwind CSS", "Sass", "CSS"],
     },
     {
-      category: "Backend",
-      items: ["Node.js", "Express", "NestJS", "Hono"],
-    },
-    {
       category: "Database",
       items: ["MongoDB", "PostgreSQL"],
     },
     {
-      category: "Dev Tools",
-      items: ["Git", "GitHub", "Docker"],
+      category: "Dev Ops",
+      items: ["Git", "GitHub", "Docker", "AWS", "Terraform"],
     },
   ];
   
@@ -229,7 +229,7 @@ const navLinks = [
         icon: "/images/folder.png",
         kind: "folder",
         position: "top-10 left-5", // icon position inside Finder
-        windowPosition: "top-[5vh] left-5", // optional: Finder window position
+        windowPosition: "top-[5vh] right-5", // optional: Finder window position
         children: [
           {
             id: 1,
@@ -282,7 +282,7 @@ const navLinks = [
         icon: "/images/folder.png",
         kind: "folder",
         position: "top-52 right-80",
-        windowPosition: "top-[20vh] left-7",
+        windowPosition: "top-[20vh] right-7",
         children: [
           {
             id: 1,
@@ -335,7 +335,7 @@ const navLinks = [
         icon: "/images/folder.png",
         kind: "folder",
         position: "top-10 left-80",
-        windowPosition: "top-[33vh] left-7",
+        windowPosition: "top-[33vh] right-7",
         children: [
           {
             id: 1,

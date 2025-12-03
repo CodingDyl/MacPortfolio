@@ -356,6 +356,22 @@ body {
     h2 {
       @apply font-bold text-sm text-center w-full;
     }
+
+    .txt-content {
+      @apply p-5 space-y-4 max-h-[60vh] overflow-y-auto;
+    }
+
+    .txt-image {
+      @apply w-full h-40 object-cover rounded-lg mb-4;
+    }
+
+    .txt-subtitle {
+      @apply text-base font-semibold text-gray-700;
+    }
+
+    .txt-paragraph {
+      @apply text-sm text-gray-600 leading-relaxed;
+    }
   }
 
   #imgfile {
