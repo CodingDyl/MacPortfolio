@@ -330,7 +330,7 @@ const navLinks = [
       // ▶ Project 3
       {
         id: 7,
-        name: "Clarity Consulting Engineers",
+        name: "VoxMachine",
         icon: "/images/folder.png",
         kind: "folder",
         position: "top-10 left-80",
@@ -338,13 +338,13 @@ const navLinks = [
         children: [
           {
             id: 1,
-            name: "Clarity Consulting Engineers Project.txt",
+            name: "VoxMachine Project.txt",
             icon: "/images/txt.png",
             kind: "file",
             fileType: "txt",
             position: "top-5 left-10",
             description: [
-              "I designed and developed the Clarity Consulting Engineers website to give the brand a fresh, modern online presence.",
+              "I designed and developed the VoxMachine website to give the brand a fresh, modern online presence.",
               "They’re a full-service engineering consultancy that helps businesses with everything from electrical systems to building automation.",
               "My goal was to create a website that feels professional and trustworthy while still being simple for customers to browse.",
               "It’s built with Next.js and Tailwind, so it runs fast, looks professional, and works seamlessly on any device.",
@@ -352,21 +352,21 @@ const navLinks = [
           },
           {
             id: 2,
-            name: "clarityce.co.za",
+            name: "voxmachine.co.za",
             icon: "/images/safari.png",
             kind: "file",
             fileType: "url",
-            href: "https://www.clarityce.co.za/",
+            href: "https://www.voxmachine.co.za/",
             position: "top-10 right-20",
           },
           {
             id: 4,
-            name: "clarity.png",
+            name: "voxmachine.png",
             icon: "/images/image.png",
             kind: "file",
             fileType: "img",
             position: "top-52 right-80",
-            imageUrl: "/images/clarity.png",
+            imageUrl: "/images/voxmachine.png",
           },
           {
             id: 5,
